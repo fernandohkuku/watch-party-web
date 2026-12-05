@@ -28,7 +28,7 @@ npm run og       # regenera public/og.png y apple-touch-icon.png
 ```
 src/
 ├─ content/site.ts        # textos de la página (español de México)
-├─ data/site.ts           # nombre, correo y URL del addon
+├─ data/site.ts           # nombre, correo y URL de alta
 ├─ data/downloads.ts      # plataformas, versiones, URLs y disponibilidad
 ├─ layouts/Base.astro     # head, SEO, Open Graph
 ├─ components/            # nav, hero, qué hace, addon, descargas, footer
@@ -37,7 +37,7 @@ src/
 
 ## Configurar
 
-### URL del addon
+### Alta de usuarios
 
 En `src/data/site.ts`:
 
@@ -45,12 +45,17 @@ En `src/data/site.ts`:
 export const site = {
   name: 'Watch Party',
   email: 'hola@watch-party.example',
-  addonUrl: 'https://…/manifest.json',
+  signupUrl: 'https://…/cuenta',
 } as const;
 ```
 
-Mientras `addonUrl` esté vacía o no empiece por `http(s)://`, la sección de instalación
+Es la página donde cada persona crea su usuario. **No** es el manifest del addon: el enlace
+del addon es privado, distinto por usuario, y se copia desde el panel después de vincular
+Stremio. Mientras `signupUrl` esté vacía o no empiece por `http(s)://`, la tarjeta de alta
 muestra «Próximamente» y no pinta un enlace roto.
+
+La sala **se crea desde Stremio** al empezar la reproducción; la app solo se usa para
+entrar con el código.
 
 ### Descargas
 

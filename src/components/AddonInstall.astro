@@ -8,8 +8,8 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const addonUrl = site.addonUrl.trim();
-const hasUrl = /^https?:\/\//.test(addonUrl);
+const signup = site.signupUrl.trim();
+const hasSignup = /^https?:\/\//.test(signup);
 ---
 
 <section class="section section--tint" id="instalar">
@@ -22,61 +22,40 @@ const hasUrl = /^https?:\/\//.test(addonUrl);
         {t.addon.steps.map((step) => <li>{step}</li>)}
       </ol>
 
+      <div class="addon__room">
+        <span class="addon__room-icon"><Icon name="play" /></span>
+        <div>
+          <h3>{t.addon.room.title}</h3>
+          <p>{t.addon.room.text}</p>
+        </div>
+      </div>
+
       <p class="addon__note">{t.addon.note}</p>
     </div>
 
-    <aside class="addon__url" aria-label={t.addon.urlLabel}>
+    <aside class="addon__account">
       <span class="addon__label">
         <Icon name="link" />
-        {t.addon.urlLabel}
+        {t.addon.account.label}
       </span>
 
+      <p class="addon__account-text">{t.addon.account.text}</p>
+
       {
-        hasUrl ? (
-          <>
-            <code class="addon__value">{addonUrl}</code>
-            <button
-              class="btn btn--primary addon__copy"
-              type="button"
-              data-copy-url
-              data-url={addonUrl}
-              data-copied={t.addon.copied}
-            >
-              <Icon name="copy" />
-              <span>{t.addon.copy}</span>
-            </button>
-          </>
+        hasSignup ? (
+          <a class="btn btn--primary addon__cta" href={signup}>
+            {t.addon.account.cta}
+            <Icon name="arrow" />
+          </a>
         ) : (
           <span class="addon__pending">{t.addon.unavailable}</span>
         )
       }
+
+      <p class="addon__caption">{t.addon.account.note}</p>
     </aside>
   </div>
 </section>
-
-<script>
-  const button = document.querySelector<HTMLButtonElement>('[data-copy-url]');
-
-  if (button) {
-    const label = button.querySelector('span');
-    const original = label?.textContent ?? '';
-    const copied = button.dataset.copied ?? 'Copiada';
-
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.url ?? '');
-        if (label) {
-          label.textContent = copied;
-          window.setTimeout(() => {
-            label.textContent = original;
-          }, 1600);
-        }
-      } catch {
-        // Sin permiso de portapapeles: se puede seleccionar el texto a mano.
-      }
-    });
-  }
-</script>
 
 <style>
   .addon {
@@ -126,14 +105,54 @@ const hasUrl = /^https?:\/\//.test(addonUrl);
     font-weight: 700;
   }
 
+  .addon__room {
+    display: flex;
+    gap: 0.95rem;
+    align-items: flex-start;
+    margin-top: 1.9rem;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid rgba(255, 179, 92, 0.22);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 179, 92, 0.05);
+  }
+
+  .addon__room-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 179, 92, 0.12);
+    color: var(--accent);
+  }
+
+  .addon__room-icon :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .addon__room h3 {
+    margin-bottom: 0.25rem;
+    font-size: 0.98rem;
+    line-height: 1.3;
+  }
+
+  .addon__room p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
   .addon__note {
-    margin-top: 1.75rem;
+    margin-top: 1.5rem;
     color: var(--dim);
     font-size: 0.85rem;
     line-height: 1.6;
   }
 
-  .addon__url {
+  .addon__account {
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
@@ -160,21 +179,20 @@ const hasUrl = /^https?:\/\//.test(addonUrl);
     color: var(--accent);
   }
 
-  .addon__value {
-    display: block;
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--bg);
-    color: var(--text);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.82rem;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
+  .addon__account-text {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
   }
 
-  .addon__copy {
+  .addon__cta {
     width: 100%;
+  }
+
+  .addon__caption {
+    color: var(--dim);
+    font-size: 0.78rem;
+    line-height: 1.55;
   }
 
   .addon__pending {
