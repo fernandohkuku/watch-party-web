@@ -34,10 +34,38 @@ export interface Download {
 }
 
 export const downloads: Download[] = [
-  { platform: 'android-tv', availability: 'coming-soon', installer: 'apk' },
-  { platform: 'fire-tv', availability: 'coming-soon', installer: 'apk' },
-  { platform: 'android', availability: 'coming-soon', installer: 'apk' },
-  { platform: 'macos', availability: 'coming-soon', installer: 'dmg' },
+  {
+    platform: 'android-tv',
+    availability: 'available',
+    version: '0.2.0',
+    installer: 'apk',
+    url: '/media/watch-party-android-0.2.0.apk',
+    size: '7.9 MB',
+  },
+  {
+    platform: 'fire-tv',
+    availability: 'available',
+    version: '0.2.0',
+    installer: 'apk',
+    url: '/media/watch-party-android-0.2.0.apk',
+    size: '7.9 MB',
+  },
+  {
+    platform: 'android',
+    availability: 'available',
+    version: '0.2.0',
+    installer: 'apk',
+    url: '/media/watch-party-android-0.2.0.apk',
+    size: '7.9 MB',
+  },
+  {
+    platform: 'macos',
+    availability: 'available',
+    version: '0.1.0',
+    installer: 'dmg',
+    url: '/media/watch-party-macos-0.1.0-arm64.dmg',
+    size: '33 MB',
+  },
 ];
 
 /** Un enlace solo se pinta si hay disponibilidad real y URL. */

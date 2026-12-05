@@ -1,5 +1,12 @@
 # Media
 
+Instaladores publicados en `src/data/downloads.ts`:
+
+| Archivo | Plataformas | Versión |
+| --- | --- | --- |
+| `watch-party-android-0.2.0.apk` | Android TV, Fire TV y Móvil | 0.2.0 |
+| `watch-party-macos-0.1.0-arm64.dmg` | Mac OS (Apple Silicon) | 0.1.0 |
+
 Capturas y vídeos definitivos. Mientras no existan, la página usa escenas abstractas
 en CSS: no hay imágenes falsas que sustituir.
 

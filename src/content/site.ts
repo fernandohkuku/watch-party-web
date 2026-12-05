@@ -91,7 +91,8 @@ export const content: SiteContent = {
   meta: {
     title: 'Watch Party — Mira juntos, al mismo tiempo',
     description:
-      'Watch Party es un addon de Stremio para ver en grupo y sincronizado. Se configura desde la web; el anfitrión crea la sala desde Stremio y los invitados entran con un código.',  },
+      'Watch Party es un addon de Stremio para ver en grupo y sincronizado. Se configura desde la web; el anfitrión crea la sala desde Stremio y los invitados entran con un código.',
+  },
   nav: {
     about: 'Qué hace',
     install: 'Instalar addon',
@@ -161,11 +162,11 @@ export const content: SiteContent = {
     available: 'Disponible',
     comingSoon: 'Próximamente',
     download: 'Descargar',
-    note: 'Los enlaces se activan al publicar cada versión.',
+    note: 'El mismo APK sirve para Android TV, Fire TV y Móvil (Android 7 o superior). En Mac, la primera vez ábrela con clic derecho → Abrir: la app aún no está firmada por Apple.',
     items: {
       'android-tv': {
         name: 'Android TV',
-        tagline: 'Para la televisión de la sala.',
+        tagline: 'Para la televisión o un TV box.',
       },
       android: {
         name: 'Móvil',
@@ -177,7 +178,7 @@ export const content: SiteContent = {
       },
       macos: {
         name: 'Mac OS',
-        tagline: 'Para tu Mac.',
+        tagline: 'Para tu Mac con Apple Silicon.',
       },
     },
   },
