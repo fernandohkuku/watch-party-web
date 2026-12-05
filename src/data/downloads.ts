@@ -35,8 +35,8 @@ export interface Download {
 
 export const downloads: Download[] = [
   { platform: 'android-tv', availability: 'coming-soon', installer: 'apk' },
-  { platform: 'android', availability: 'coming-soon', installer: 'apk' },
   { platform: 'fire-tv', availability: 'coming-soon', installer: 'apk' },
+  { platform: 'android', availability: 'coming-soon', installer: 'apk' },
   { platform: 'macos', availability: 'coming-soon', installer: 'dmg' },
 ];
 

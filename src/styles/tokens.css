@@ -2,28 +2,29 @@
   color-scheme: dark;
 
   /* Superficies */
-  --bg: #0a0a0f;
-  --bg-elev: #101017;
-  --surface: #14141c;
-  --surface-2: #1b1b25;
-  --line: rgba(255, 255, 255, 0.09);
+  --bg: #08070d;
+  --bg-elev: #0e0c15;
+  --surface: #14111d;
+  --surface-2: #1b1727;
+  --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
 
   /* Texto */
-  --text: #f5f2ec;
-  --muted: #a8a3b2;
-  --dim: #8b8694;
+  --text: #f5f2f8;
+  --muted: #ada6bc;
+  --dim: #8e87a0;
 
-  /* Acento (PLACEHOLDER de marca: cambia estos tres valores por los definitivos) */
-  --accent: #ffb35c;
-  --accent-soft: #ffc98a;
-  --accent-ink: #1a1206;
-  --ambient: #7c6cff;
+  /* Acento (PLACEHOLDER de marca: cambia estos valores por los definitivos) */
+  --accent: #a78bfa;
+  --accent-soft: #bca6ff;
+  --accent-ink: #120c24;
+  --accent-rgb: 167, 139, 250;
+  --ambient: #6d5bd0;
 
   /* Estados */
-  --ok: #3ddc97;
-  --warn: #ffc857;
-  --err: #ff6b6b;
+  --ok: #5fd3a6;
+  --warn: #e8c27a;
+  --err: #e8838a;
 
   /* Forma */
   --radius-sm: 10px;

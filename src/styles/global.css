@@ -151,7 +151,7 @@ button {
 .btn--primary {
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 12px 32px -14px rgba(255, 179, 92, 0.55);
+  box-shadow: 0 12px 32px -14px rgba(var(--accent-rgb), 0.55);
 }
 
 .btn--primary:hover {
