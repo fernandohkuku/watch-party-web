@@ -59,6 +59,7 @@ export interface SiteContent {
     intro: string;
     steps: string[];
     room: { title: string; text: string };
+    rooms: { title: string; text: string };
     account: {
       label: string;
       text: string;
@@ -94,7 +95,7 @@ export const content: SiteContent = {
   },
   nav: {
     about: 'Qué hace',
-    install: 'Instalar',
+    install: 'Instalar addon',
     downloads: 'Descargas',
   },
   hero: {
@@ -103,7 +104,7 @@ export const content: SiteContent = {
     subtitle:
       'Watch Party sincroniza la reproducción para que todos vean lo mismo. La sala se crea desde Stremio; tus invitados solo escriben el código en la app.',
     primaryCta: 'Descargar',
-    secondaryCta: 'Configurar el addon',
+    secondaryCta: 'Instalar addon',
   },
   about: {
     title: 'Qué hace',
@@ -127,7 +128,7 @@ export const content: SiteContent = {
     ],
   },
   addon: {
-    title: 'Configura el addon',
+    title: 'Instalar addon',
     intro:
       'Watch Party vive dentro de Stremio, pero primero se configura en la web. Cada persona obtiene su propio enlace de addon.',
     steps: [
@@ -139,6 +140,10 @@ export const content: SiteContent = {
     room: {
       title: 'La sala se crea desde Stremio',
       text: 'No hay botón de «crear sala» en la app. Al empezar la reproducción en Stremio, el servidor crea la sala y muestra el código.',
+    },
+    rooms: {
+      title: 'Tu dirección de salas',
+      text: 'Al terminar, tu cuenta te da una dirección para ver tus salas desde el móvil o el navegador. Puedes compartirla con tus amigos.',
     },
     account: {
       label: 'Entra aquí',
