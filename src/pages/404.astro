@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { content } from '../content/site';
+
+const t = content;
+---
+
+<Base title={`404 — ${t.meta.title}`} description={t.meta.description} noindex>
+  <main id="contenido" class="notfound">
+    <div class="notfound__inner">
+      <a class="notfound__logo" href="/" aria-label="Watch Party, inicio"><Logo /></a>
+      <p class="notfound__code">404</p>
+      <h1>Esta página no existe.</h1>
+      <p class="notfound__text">Puede que el enlace haya cambiado.</p>
+      <a class="btn btn--primary" href="/">Volver al inicio</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .notfound {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .notfound__inner {
+    max-width: 420px;
+  }
+
+  .notfound__logo {
+    display: inline-flex;
+    margin-bottom: 2.25rem;
+    text-decoration: none;
+  }
+
+  .notfound__code {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  h1 {
+    margin-top: 0.75rem;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+
+  .notfound__text {
+    margin: 1rem 0 2rem;
+    color: var(--muted);
+  }
+</style>

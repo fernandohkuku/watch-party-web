@@ -1,0 +1,43 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={["logo", className]}>
+  <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="11.25" fill="none" stroke="currentColor" stroke-opacity="0.16" />
+    <circle cx="20" cy="20" r="13" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1.2" />
+    <path d="M17 13.5v13L29 20z" fill="var(--accent)" />
+  </svg>
+  <span class="logo__word">Watch Party<span class="logo__dot">.</span></span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo__mark {
+    width: 34px;
+    height: 34px;
+    flex: none;
+  }
+
+  .logo__word {
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .logo__dot {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #0a0a0f;
+  --bg-elev: #101017;
+  --surface: #14141c;
+  --surface-2: #1b1b25;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Texto */
+  --text: #f5f2ec;
+  --muted: #a8a3b2;
+  --dim: #8b8694;
+
+  /* Acento (PLACEHOLDER de marca: cambia estos tres valores por los definitivos) */
+  --accent: #ffb35c;
+  --accent-soft: #ffc98a;
+  --accent-ink: #1a1206;
+  --ambient: #7c6cff;
+
+  /* Estados */
+  --ok: #3ddc97;
+  --warn: #ffc857;
+  --err: #ff6b6b;
+
+  /* Forma */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72);
+  --container: 1120px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Tipografía */
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --tracking-tight: -0.025em;
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 280ms;
+}

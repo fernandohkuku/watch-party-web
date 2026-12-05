@@ -1,0 +1,196 @@
+---
+import { site } from '../data/site';
+import type { SiteContent } from '../content/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const addonUrl = site.addonUrl.trim();
+const hasUrl = /^https?:\/\//.test(addonUrl);
+---
+
+<section class="section section--tint" id="instalar">
+  <div class="container addon">
+    <div class="addon__copy">
+      <h2>{t.addon.title}</h2>
+      <p class="addon__intro">{t.addon.intro}</p>
+
+      <ol class="addon__steps">
+        {t.addon.steps.map((step) => <li>{step}</li>)}
+      </ol>
+
+      <p class="addon__note">{t.addon.note}</p>
+    </div>
+
+    <aside class="addon__url" aria-label={t.addon.urlLabel}>
+      <span class="addon__label">
+        <Icon name="link" />
+        {t.addon.urlLabel}
+      </span>
+
+      {
+        hasUrl ? (
+          <>
+            <code class="addon__value">{addonUrl}</code>
+            <button
+              class="btn btn--primary addon__copy"
+              type="button"
+              data-copy-url
+              data-url={addonUrl}
+              data-copied={t.addon.copied}
+            >
+              <Icon name="copy" />
+              <span>{t.addon.copy}</span>
+            </button>
+          </>
+        ) : (
+          <span class="addon__pending">{t.addon.unavailable}</span>
+        )
+      }
+    </aside>
+  </div>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-url]');
+
+  if (button) {
+    const label = button.querySelector('span');
+    const original = label?.textContent ?? '';
+    const copied = button.dataset.copied ?? 'Copiada';
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.url ?? '');
+        if (label) {
+          label.textContent = copied;
+          window.setTimeout(() => {
+            label.textContent = original;
+          }, 1600);
+        }
+      } catch {
+        // Sin permiso de portapapeles: se puede seleccionar el texto a mano.
+      }
+    });
+  }
+</script>
+
+<style>
+  .addon {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 6vw, 4.5rem);
+    align-items: start;
+  }
+
+  .addon__intro {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+  }
+
+  .addon__steps {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .addon__steps li {
+    display: grid;
+    grid-template-columns: 1.9rem 1fr;
+    gap: 0.85rem;
+    align-items: start;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    counter-increment: step;
+  }
+
+  .addon__steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid rgba(255, 179, 92, 0.25);
+    border-radius: 50%;
+    background: rgba(255, 179, 92, 0.08);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .addon__note {
+    margin-top: 1.75rem;
+    color: var(--dim);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .addon__url {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .addon__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--dim);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .addon__label :global(svg) {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+  }
+
+  .addon__value {
+    display: block;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .addon__copy {
+    width: 100%;
+  }
+
+  .addon__pending {
+    display: block;
+    padding: 0.9rem 1rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--dim);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (max-width: 820px) {
+    .addon {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+  }
+</style>

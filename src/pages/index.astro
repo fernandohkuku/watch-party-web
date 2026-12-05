@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import AddonInstall from '../components/AddonInstall.astro';
+import Downloads from '../components/Downloads.astro';
+import Footer from '../components/Footer.astro';
+import { content } from '../content/site';
+
+const t = content;
+---
+
+<Base title={t.meta.title} description={t.meta.description}>
+  <Nav t={t} />
+  <main id="contenido">
+    <Hero t={t} />
+    <About t={t} />
+    <AddonInstall t={t} />
+    <Downloads t={t} />
+  </main>
+  <Footer t={t} />
+</Base>

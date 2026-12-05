@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+import type { SiteContent } from '../content/site';
+import Logo from './Logo.astro';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a class="footer__logo" href="/" aria-label={site.name}><Logo /></a>
+      <p>{t.footer.tagline}</p>
+    </div>
+
+    <div class="footer__meta">
+      <a href={`mailto:${site.email}`}>{t.footer.contact}</a>
+      <p>© {year} {site.name}. {t.footer.rights}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
+    background: var(--bg-elev);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+
+  .footer__logo {
+    display: inline-flex;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .footer__brand p {
+    margin-top: 0.7rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .footer__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    color: var(--dim);
+    font-size: 0.82rem;
+    text-align: right;
+  }
+
+  .footer__meta a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .footer__meta a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 560px) {
+    .footer__meta {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+</style>
