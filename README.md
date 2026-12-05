@@ -68,12 +68,12 @@ En `src/data/downloads.ts`. Una tarjeta solo muestra el botón si `availability`
   availability: 'available',
   version: '1.0.0',
   installer: 'apk',
-  url: '/media/watch-party-android-tv-1.0.0.apk',
+  url: '/downloads/watch-party-android-tv-1.0.0.apk',
   size: '48 MB',
 }
 ```
 
-Los instaladores pueden ir en `public/media/` o en una URL externa (por ejemplo,
+Los instaladores pueden ir en `public/downloads/` o en una URL externa (por ejemplo,
 GitHub Releases). La tarjeta muestra el formato y la versión cuando existen.
 
 ### Instaladores publicados

@@ -11,11 +11,11 @@
  *     availability: 'available',
  *     version: '1.0.0',
  *     installer: 'apk',
- *     url: '/media/watch-party-android-tv-1.0.0.apk',
+ *     url: '/downloads/watch-party-android-tv-1.0.0.apk',
  *     size: '48 MB',
  *   }
  *
- * Los archivos pueden servirse desde `public/media/` o desde una URL externa.
+ * Los archivos pueden servirse desde `public/downloads/` o desde una URL externa.
  */
 
 export type PlatformId = 'android-tv' | 'android' | 'fire-tv' | 'macos';
@@ -39,7 +39,7 @@ export const downloads: Download[] = [
     availability: 'available',
     version: '0.2.0',
     installer: 'apk',
-    url: '/media/watch-party-android-0.2.0.apk',
+    url: '/downloads/watch-party-android-0.2.0.apk',
     size: '7.9 MB',
   },
   {
@@ -47,7 +47,7 @@ export const downloads: Download[] = [
     availability: 'available',
     version: '0.2.0',
     installer: 'apk',
-    url: '/media/watch-party-android-0.2.0.apk',
+    url: '/downloads/watch-party-android-0.2.0.apk',
     size: '7.9 MB',
   },
   {
@@ -55,7 +55,7 @@ export const downloads: Download[] = [
     availability: 'available',
     version: '0.2.0',
     installer: 'apk',
-    url: '/media/watch-party-android-0.2.0.apk',
+    url: '/downloads/watch-party-android-0.2.0.apk',
     size: '7.9 MB',
   },
   {
@@ -63,7 +63,7 @@ export const downloads: Download[] = [
     availability: 'available',
     version: '0.1.0',
     installer: 'dmg',
-    url: '/media/watch-party-macos-0.1.0-arm64.dmg',
+    url: '/downloads/watch-party-macos-0.1.0-arm64.dmg',
     size: '33 MB',
   },
 ];

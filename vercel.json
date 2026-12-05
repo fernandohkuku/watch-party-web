@@ -18,11 +18,11 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/media/(.*)",
+      "source": "/downloads/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     },
     {
-      "source": "/media/watch-party-android-0.2.0.apk",
+      "source": "/downloads/watch-party-android-0.2.0.apk",
       "headers": [
         { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
         {
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "source": "/media/watch-party-macos-0.1.0-arm64.dmg",
+      "source": "/downloads/watch-party-macos-0.1.0-arm64.dmg",
       "headers": [
         { "key": "Content-Type", "value": "application/x-apple-diskimage" },
         {
