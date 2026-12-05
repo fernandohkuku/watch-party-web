@@ -18,7 +18,8 @@ export type IconName =
   | 'phone'
   | 'stick'
   | 'mac'
-  | 'link';
+  | 'link'
+  | 'copy';
 
 export interface AboutItem {
   icon: IconName;
@@ -58,7 +59,14 @@ export interface SiteContent {
     intro: string;
     steps: string[];
     room: { title: string; text: string };
-    account: { label: string; text: string; cta: string; note: string };
+    account: {
+      label: string;
+      text: string;
+      open: string;
+      copy: string;
+      copied: string;
+      note: string;
+    };
     note: string;
     unavailable: string;
   };
@@ -82,7 +90,7 @@ export const content: SiteContent = {
   meta: {
     title: 'Watch Party — Mira juntos, al mismo tiempo',
     description:
-      'Watch Party es un addon de Stremio para ver en grupo y sincronizado. El anfitrión crea la sala desde Stremio; los invitados entran con un código desde Android TV, Android, Fire TV o macOS.',
+      'Watch Party es un addon de Stremio para ver en grupo y sincronizado. Se configura desde la web; el anfitrión crea la sala desde Stremio y los invitados entran con un código.',
   },
   nav: {
     about: 'Qué hace',
@@ -95,7 +103,7 @@ export const content: SiteContent = {
     subtitle:
       'Watch Party sincroniza la reproducción para que todos vean lo mismo. La sala se crea desde Stremio; tus invitados solo escriben el código en la app.',
     primaryCta: 'Descargar',
-    secondaryCta: 'Instalar en Stremio',
+    secondaryCta: 'Configurar el addon',
   },
   about: {
     title: 'Qué hace',
@@ -119,23 +127,26 @@ export const content: SiteContent = {
     ],
   },
   addon: {
-    title: 'Instala el addon',
-    intro: 'Watch Party vive dentro de Stremio. Cada persona tiene su propio enlace de addon.',
+    title: 'Configura el addon',
+    intro:
+      'Watch Party vive dentro de Stremio, pero primero se configura en la web. Cada persona obtiene su propio enlace de addon.',
     steps: [
-      'Crea tu cuenta y entra a tu panel.',
+      'Entra a la dirección de tu cuenta y crea tu usuario.',
       'Vincula tu cuenta de Stremio una sola vez.',
-      'Copia tu enlace del addon y pégalo en Stremio: Addons → Instalar desde URL.',
-      'Abre una película o serie, elige la fuente de Watch Party y dale play.',
+      'Copia el enlace que aparece en tu panel y pégalo en Stremio: Addons → Instalar desde URL.',
+      'Abre una película o serie, elige la fuente de Watch Party y dale play. Ahí se crea la sala.',
     ],
     room: {
       title: 'La sala se crea desde Stremio',
       text: 'No hay botón de «crear sala» en la app. Al empezar la reproducción en Stremio, el servidor crea la sala y muestra el código.',
     },
     account: {
-      label: 'Tu cuenta',
+      label: 'Entra aquí',
       text: 'Crea tu usuario y contraseña. No hay correo ni recuperación: guarda bien tu contraseña.',
-      cta: 'Crear cuenta',
-      note: 'Tu enlace del addon es personal. Se copia desde tu panel después de vincular Stremio; no lo compartas.',
+      open: 'Abrir',
+      copy: 'Copiar',
+      copied: 'Copiada',
+      note: 'Esta dirección no se pega en Stremio: aquí se configura tu cuenta. El enlace que sí se pega te lo da tu panel al final.',
     },
     note: 'Comparte el código con tus invitados. Ellos lo escriben en la app y ven la misma reproducción en su pantalla.',
     unavailable: 'Próximamente',

@@ -66,6 +66,12 @@ const { name, class: className } = Astro.props;
       <path d="M13.5 10.5a4.5 4.5 0 0 0-6.36 0L5.02 12.62a4.5 4.5 0 1 0 6.36 6.36l1.12-1.12" />
     </>
   )}
+  {name === 'copy' && (
+    <>
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </>
+  )}
   {name === 'check' && <path d="M20 6 9 17l-5-5" />}
   {name === 'arrow' && <path d="M5 12h14m0 0-6-6m6 6-6 6" />}
   {name === 'play' && <path d="M8 5v14l11-7z" fill="currentColor" stroke="none" />}
