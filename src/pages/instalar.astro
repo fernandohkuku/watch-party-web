@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Steps from '../components/Steps.astro';
+import Faq from '../components/Faq.astro';
+import Download from '../components/Download.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import { site } from '../data/site';
+import { platforms, hostSteps, hostTroubles, desktopNote } from '../data/platforms';
+import { complement } from '../data/complement';
+
+const tabs: { id: string; name: string; icon: IconName }[] = [
+  { id: 'anfitrion', name: 'Soy anfitrión', icon: 'panel' },
+  ...platforms.map((p) => ({ id: p.id, name: p.name, icon: p.icon })),
+  { id: 'complemento-guia', name: complement.name, icon: 'smile' },
+];
+---
+<Base title={`Cómo instalar ${site.name}`} description="Guías paso a paso para Android TV, Android, Fire TV y Mac, para crear salas desde Stremio y para instalar HL Reacciones.">
+  <Nav />
+  <main id="contenido" class="container">
+    <header class="top">
+      <h1>Instalar</h1>
+      <p>¿Vas a crear salas? Empieza por «Soy anfitrión». ¿Te invitaron? Elige tu dispositivo.</p>
+    </header>
+    <div data-tabs>
+      <div class="tablist" role="tablist" aria-label="Elige tu guía" hidden>
+        {tabs.map((t) => (
+          <button type="button" class="tab" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} data-hash={t.id}><Icon name={t.icon} />{t.name}</button>
+        ))}
+      </div>
+
+      <section class="panel" role="tabpanel" id="panel-anfitrion" aria-labelledby="tab-anfitrion">
+        <div class="intro">
+          <h2>Instala el addon y crea salas</h2>
+          <p>No instalas ninguna app: usas Stremio y un addon privado.</p>
+          <div class="actions">{site.signupUrl && <a class="btn btn--primary" href={site.signupUrl} rel="noopener">Crear mi usuario<Icon name="arrow" /></a>}</div>
+        </div>
+        <figure class="shot">
+          <img src="/media/crear-cuenta.webp" width="1280" height="800" loading="lazy" alt="Captura de la pantalla para crear la cuenta: contraseña, confirmación y botón «Crear usuario»" />
+          <figcaption>Captura real</figcaption>
+        </figure>
+        <Steps steps={hostSteps} />
+        <p class="note">{desktopNote}</p>
+        <h3 class="trouble">Si algo falla</h3>
+        <Faq items={hostTroubles} />
+      </section>
+
+      {platforms.map((p) => (
+        <section class="panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`}>
+          <div class="intro">
+            <h2>{p.name}</h2>
+            <p>{p.requirements.join(' · ')} · versión {p.file.version} ({p.file.size}, {p.file.built})</p>
+            <div class="actions"><Download file={p.file} label={`Descargar ${p.file.format}`} /></div>
+          </div>
+          <div class="card before"><p class="kicker"><Icon name="alert" />Antes de instalar</p>
+            <ul class="notes">{p.before.map((b) => <li><strong>{b.title}</strong> {b.text}</li>)}</ul>
+          </div>
+          <Steps steps={p.steps} />
+          <h3 class="trouble">Si algo falla</h3>
+          <Faq items={p.troubles} />
+        </section>
+      ))}
+
+      <section class="panel" role="tabpanel" id="panel-complemento-guia" aria-labelledby="tab-complemento-guia">
+        <div class="intro">
+          <h2>{complement.name}</h2>
+          <p>Opcional, para la tele del anfitrión. {complement.requirements.join(' · ')}.</p>
+          <div class="actions"><Download file={complement.file} label="Descargar" /></div>
+        </div>
+        <Steps steps={complement.steps} />
+        <h3 class="trouble">Si algo falla</h3>
+        <Faq items={complement.troubles} />
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Base>
+<script>
+  import '../scripts/tabs';
+</script>
+<style>
+  .top { text-align: center; padding-block: 48px 32px; }
+  .top p { margin-top: 12px; color: var(--muted); }
+  .panel { max-width: 920px; margin-inline: auto; }
+  .panel + .panel { margin-top: 64px; }
+  .intro { margin-bottom: 24px; }
+  .intro p { margin-top: 8px; color: var(--muted); }
+  .intro .actions { margin-top: 16px; }
+  .before { margin-bottom: 16px; }
+  .shot { margin: 0 0 16px; }
+  .shot img { border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  figcaption { margin-top: 8px; color: var(--dim); font-size: 0.75rem; text-align: right; }
+  .note { margin-top: 16px; color: var(--dim); font-size: 0.875rem; }
+  .trouble { margin-top: 40px; }
+</style>

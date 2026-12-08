@@ -1,23 +1,175 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import AddonInstall from '../components/AddonInstall.astro';
-import Downloads from '../components/Downloads.astro';
 import Footer from '../components/Footer.astro';
-import { content } from '../content/site';
+import Scene from '../components/Scene.astro';
+import PlatformPicker from '../components/PlatformPicker.astro';
+import Download from '../components/Download.astro';
+import Faq from '../components/Faq.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import { site } from '../data/site';
+import { complement } from '../data/complement';
+import { faq } from '../data/faq';
+import Steps from '../components/Steps.astro';
+import { setupSteps, roomSteps, desktopNote } from '../data/platforms';
 
-const t = content;
+const features: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'sync', title: 'El anfitrión marca el ritmo', text: 'Play, pausa y saltos llegan a todos. Nadie más puede pausar la función.' },
+  { icon: 'text', title: 'Cada quien a su gusto', text: 'Cada invitado elige audio, volumen y si quiere ver subtítulos.' },
+  { icon: 'smile', title: 'Reacciones y chat', text: 'Emojis y mensajes cortos sobre el vídeo, en el navegador. Las apps los tendrán en su próximo instalador.' },
+  { icon: 'panel', title: 'Panel en tu teléfono', text: 'El anfitrión ve quién está, reacciona, escribe y cierra la sala.' },
+];
 ---
-
-<Base title={t.meta.title} description={t.meta.description}>
-  <Nav t={t} />
+<Base title={`${site.name} — ${site.tagline}`} description="Ve películas y series en grupo desde casas distintas. El anfitrión usa Stremio; los invitados entran con un código de 6 caracteres.">
+  <Nav />
   <main id="contenido">
-    <Hero t={t} />
-    <About t={t} />
-    <AddonInstall t={t} />
-    <Downloads t={t} />
+    <section class="container hero">
+      <div>
+        <p class="kicker">Watch party para Stremio</p>
+        <h1><span>Cada quien en su casa.</span> <span class="hl">La misma escena.</span></h1>
+        <p class="lead">Instalas un addon en Stremio, das play, tus amigos escriben un código y todos ven lo mismo, al mismo tiempo.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#como-funciona">Crear mi primera sala<Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="#descargas">Me invitaron</a>
+        </div>
+        <ul class="chips"><li class="chip">Android TV</li><li class="chip">Android</li><li class="chip">Mac</li><li class="chip">Navegador</li><li class="chip chip--warn">Fire TV experimental</li></ul>
+      </div>
+      <Scene />
+    </section>
+
+    <section class="container section" id="como-funciona">
+      <div class="head"><h2>Cómo funciona</h2><p>Todo empieza en el anfitrión: instala el addon una vez y después crea cada sala desde Stremio.</p></div>
+
+      <div class="phase">
+        <p class="kicker">Primero · una sola vez</p>
+        <h3>Instala el addon de Houselights en Stremio</h3>
+      </div>
+      <Steps steps={setupSteps} />
+      <div class="actions">
+        {site.signupUrl && <a class="btn btn--primary" href={site.signupUrl} rel="noopener">Crear mi usuario<Icon name="arrow" /></a>}
+        <a class="btn btn--ghost" href="/instalar#anfitrion">Guía y errores comunes</a>
+      </div>
+
+      <div class="phase">
+        <p class="kicker">Después · cada vez que quieran ver algo</p>
+        <h3>Crea la sala desde Stremio</h3>
+      </div>
+      <Steps steps={roomSteps} layout="grid" />
+      <p class="aside">{desktopNote}</p>
+
+      <div class="card guests">
+        <span class="ic"><Icon name="phone" /></span>
+        <div>
+          <h3>Tus invitados solo escriben el código</h3>
+          <p>Sin cuenta y sin addon. Entran desde la app o el navegador; si pausas o saltas, sus pantallas te siguen. El vídeo no pasa por Houselights: cada quien lo recibe directo de la fuente.</p>
+        </div>
+        <a class="btn btn--ghost" href="#descargas">Elegir dispositivo</a>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="funciones">
+      <div class="head"><h2 id="funciones">Lo que puedes hacer</h2></div>
+      <ul class="features">
+        {features.map((f) => <li class="card"><span class="ic"><Icon name={f.icon} /></span><h3>{f.title}</h3><p>{f.text}</p></li>)}
+      </ul>
+      <div class="card limits">
+        <p class="kicker"><Icon name="alert" />Conviene saberlo</p>
+        <ul class="notes">
+          <li><strong>Para crear salas</strong> necesitas Stremio con fuentes compatibles (TorBox, AllDebrid o enlaces directos).</li>
+          <li><strong>En la tele, salta con la barra.</strong> Los botones de retroceder y avanzar de Stremio no avisan del cambio.</li>
+          <li><strong>No es exacto al milisegundo.</strong> Al arrancar puede haber fracciones de segundo de diferencia.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container section" id="descargas">
+      <div class="head"><h2>¿Dónde vas a ver?</h2><p>Las apps son para los invitados. El anfitrión solo necesita Stremio.</p></div>
+      <PlatformPicker />
+      <div class="card strip">
+        <span class="ic"><Icon name="globe" /></span>
+        <div><h3>¿Sin ganas de instalar?</h3><p>Entra desde el navegador. Algunos formatos (MKV, HEVC, E-AC3) no se reproducen ahí.</p></div>
+        {site.webUrl && <a class="btn btn--ghost" href={site.webUrl} rel="noopener">Entrar con un código</a>}
+      </div>
+      <div class="card strip">
+        <span class="ic"><Icon name="tv" /></span>
+        <div><h3>¿Vas a ser el anfitrión?</h3><p>Crea tu usuario, vincula Stremio e instala tu addon.</p></div>
+        <a class="btn btn--ghost" href="/instalar#anfitrion">Guía del anfitrión</a>
+      </div>
+    </section>
+
+    <section class="container section" id="complemento">
+      <div class="comp">
+        <div>
+          <p class="kicker amber">Complemento opcional</p>
+          <h2>{complement.name}</h2>
+          <p class="lead">Las reacciones de tus amigos, encima de Stremio, sin dejar de mirar la película.</p>
+          <ul class="points">
+            <li><strong>Ves sus emojis y mensajes</strong> en tu propia tele.</li>
+            <li><strong>Respondes con el mando:</strong> dos teclas abren emojis y frases.</li>
+            <li><strong>Sin códigos:</strong> reconoce las salas creadas en esa tele.</li>
+          </ul>
+          <ul class="chips">{complement.requirements.map((r) => <li class="chip">{r}</li>)}</ul>
+          <div class="actions">
+            <Download file={complement.file} label={`Descargar ${complement.name}`} />
+            <a class="btn btn--ghost" href="/instalar#complemento-guia">Cómo se instala</a>
+          </div>
+          <p class="fine">Houselights funciona completo sin él. Algunas teles no permiten dibujar sobre otras apps.</p>
+        </div>
+        <figure>
+          <div class="mock" role="img" aria-label="Ilustración: tira de emojis y frases sobre la película">
+            <div class="emojis">{complement.emojis.map((e, i) => <span class:list={{ on: i === 0 }}>{e}</span>)}</div>
+            <div class="phrases">{complement.phrases.slice(0, 4).map((p) => <span>{p}</span>)}</div>
+            <small>OK envía · Atrás cierra</small>
+          </div>
+          <figcaption>Ilustración basada en la interfaz del complemento</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container section" id="preguntas">
+      <div class="head"><h2>Preguntas frecuentes</h2></div>
+      <div class="faqs">
+        {faq.map((g) => <div class="card"><h3>{g.group}</h3><Faq items={g.items} /></div>)}
+      </div>
+    </section>
   </main>
-  <Footer t={t} />
+  <Footer />
 </Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; padding-block: clamp(40px, 7vw, 88px) 24px; }
+  h1 { font-size: clamp(2.4rem, 4.6vw, 3.5rem); }
+  h1 span { display: block; }
+  h1 .hl { color: var(--accent-soft); }
+  .lead { margin-top: 20px; color: var(--muted); font-size: 1.15rem; max-width: 44ch; }
+  .phase { margin: 40px 0 16px; }
+  .phase .kicker { margin-bottom: 8px; }
+  .phase h3 { font-size: 1.4rem; }
+  .guests { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 32px; }
+  .guests div { flex: 1 1 260px; }
+  .features h3 + p, .strip p, .guests p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+  .aside { margin-top: 20px; color: var(--dim); font-size: 0.9rem; text-align: center; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; }
+  .ic { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 16px; background: rgba(var(--accent-rgb), 0.16); color: var(--accent-soft); }
+  .ic :global(svg) { width: 24px; height: 24px; }
+  .features h3 { margin-top: 20px; }
+  .limits { margin-top: 16px; }
+  .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 16px; }
+  .strip div { flex: 1 1 260px; }
+  .comp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: clamp(24px, 5vw, 56px); border-radius: var(--radius-lg); border: 1px solid rgba(255, 200, 87, 0.28); background: radial-gradient(90% 90% at 100% 0%, rgba(255, 200, 87, 0.13), transparent 60%), var(--surface); }
+  .amber { color: var(--warn); }
+  .points { margin-top: 24px; color: var(--muted); }
+  .points li { padding: 10px 0; border-top: 1px solid var(--line); }
+  .points strong { color: var(--text); font-weight: 600; }
+  .fine { margin-top: 16px; color: var(--dim); font-size: 0.82rem; }
+  figure { margin: 0; min-width: 0; }
+  .mock { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; gap: 12px; aspect-ratio: 4 / 3; padding: 20px; border-radius: var(--radius); border: 1px solid var(--line-strong); background: radial-gradient(60% 60% at 30% 25%, #5a3d5c, transparent 70%), #101019; }
+  .emojis, .phrases { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 8px; border-radius: 16px; background: rgba(11, 11, 16, 0.7); }
+  .emojis span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-size: 1.35rem; }
+  .emojis .on { background: var(--text); transform: scale(1.12); }
+  .phrases span { padding: 6px 10px; font-size: 0.8rem; }
+  .mock small { color: var(--muted); font-size: 0.72rem; }
+  figcaption { margin-top: 10px; color: var(--dim); font-size: 0.75rem; text-align: right; }
+  .faqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .hero, .comp { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import type { FileInfo } from '../data/platforms';
+interface Props { file?: FileInfo; label: string }
+const { file, label } = Astro.props;
+---
+{file?.url
+  ? <a class="btn btn--primary" href={file.url} download><Icon name="download" />{label}</a>
+  : <span class="btn btn--off">Descarga aún no publicada</span>}

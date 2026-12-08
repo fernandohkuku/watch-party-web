@@ -1,6 +1,6 @@
-# Watch Party — sitio oficial
+# Houselights — sitio oficial
 
-Página sencilla para presentar Watch Party, explicar cómo instalar el addon de Stremio
+Página sencilla para presentar Houselights, explicar cómo instalar el addon de Stremio
 y publicar los instaladores.
 
 Proyecto **independiente**: no importa código, configuración ni historial de la
@@ -27,54 +27,17 @@ npm run og       # regenera public/og.png y apple-touch-icon.png
 
 ```
 src/
-├─ content/site.ts        # textos de la página (español de México)
-├─ data/site.ts           # nombre, correo y URL de alta
-├─ data/downloads.ts      # plataformas, versiones, URLs y disponibilidad
-├─ layouts/Base.astro     # head, SEO, Open Graph
-├─ components/            # nav, hero, qué hace, addon, descargas, footer
-└─ pages/index.astro
+├─ data/site.ts         # nombre, correo, alta y entrada web
+├─ data/platforms.ts    # plataformas, versiones, requisitos, descargas y guías
+├─ data/complement.ts   # HL Reacciones (sin file.url no hay botón)
+├─ data/faq.ts          # preguntas frecuentes
+├─ components/ · pages/ (index, instalar, 404)
+└─ scripts/tabs.ts      # pestañas accesibles
 ```
 
-## Configurar
-
-### Alta de usuarios
-
-En `src/data/site.ts`:
-
-```ts
-export const site = {
-  name: 'Watch Party',
-  email: 'hola@watch-party.example',
-  signupUrl: 'https://…/cuenta',
-} as const;
-```
-
-Es la página donde cada persona crea su usuario. **No** es el manifest del addon: el enlace
-del addon es privado, distinto por usuario, y se copia desde el panel después de vincular
-Stremio. Mientras `signupUrl` esté vacía o no empiece por `http(s)://`, la tarjeta de alta
-muestra «Próximamente» y no pinta un enlace roto.
-
-La sala **se crea desde Stremio** al empezar la reproducción; la app solo se usa para
-entrar con el código.
-
-### Descargas
-
-En `src/data/downloads.ts`. Una tarjeta solo muestra el botón si `availability` es
-`available` **y** existe `url`:
-
-```ts
-{
-  platform: 'android-tv',
-  availability: 'available',
-  version: '1.0.0',
-  installer: 'apk',
-  url: '/downloads/watch-party-android-tv-1.0.0.apk',
-  size: '48 MB',
-}
-```
-
-Los instaladores pueden ir en `public/downloads/` o en una URL externa (por ejemplo,
-GitHub Releases). La tarjeta muestra el formato y la versión cuando existen.
+Para publicar una versión nueva: copia el archivo a `public/downloads/`, actualiza `file` en
+`src/data/platforms.ts`, y en `vercel.json` el redireccionamiento `/apk` y sus cabeceras.
+Revisa también el aviso `oldBuild` cuando los instaladores incluyan reacciones.
 
 ### Instaladores publicados
 
@@ -113,10 +76,8 @@ orígenes desconocidos al instalar el APK.
 
 ### Dominio y marca
 
-- Cambia `SITE` en `astro.config.mjs` (canonical, Open Graph, sitemap y robots).
-- Colores en `src/styles/tokens.css`; logo en `src/components/Logo.astro` y
-  `public/favicon.svg`; correo en `src/data/site.ts`.
-- Textos en `src/content/site.ts`.
+- En Vercel el dominio se detecta solo; con dominio propio define `SITE_URL`.
+- Colores y fuente en `src/styles/tokens.css` (los mismos que las apps).
 
 ## Despliegue en Vercel
 
@@ -125,7 +86,7 @@ orígenes desconocidos al instalar el APK.
 3. Framework preset: **Astro**. Build: `npm run build`. Output: `dist`.
 4. Añade el dominio y actualiza `SITE` antes del build final.
 
-No hay variables de entorno ni backend.
+No hay backend ni secretos.
 
 ## Licencia
 

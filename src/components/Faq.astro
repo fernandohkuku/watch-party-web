@@ -1,0 +1,9 @@
+---
+interface Props { items: { q: string; a: string }[] }
+---
+{Astro.props.items.map((f) => (
+  <details>
+    <summary>{f.q}</summary>
+    <p>{f.a}</p>
+  </details>
+))}

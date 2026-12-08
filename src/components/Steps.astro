@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import type { Step } from '../data/platforms';
+interface Props { steps: Step[]; layout?: 'list' | 'grid' }
+const { layout = 'list' } = Astro.props;
+---
+<ol class={layout}>
+  {Astro.props.steps.map((s, i) => (
+    <li>
+      <span class="n" aria-hidden="true">{i + 1}</span>
+      <div class="body">
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+        {s.warn && <p class="warn"><Icon name="alert" /><span>{s.warn}</span></p>}
+      </div>
+      {s.shot && (
+        <figure class="shot">
+          <img src={s.shot.src} width={s.shot.width} height={s.shot.height} alt={s.shot.alt} loading="lazy" />
+          <figcaption>Captura real</figcaption>
+        </figure>
+      )}
+      {s.art && (
+        <figure aria-hidden="true">
+          <p class="art-title">{s.art.title}</p>
+          {s.art.rows.map((r, j) => <p class:list={['art-row', { on: j === s.art!.active }]}>{r}</p>)}
+          <figcaption>Ilustración</figcaption>
+        </figure>
+      )}
+    </li>
+  ))}
+</ol>
+<style>
+  ol { display: grid; gap: 12px; }
+  li { display: grid; grid-template-columns: 36px minmax(0, 1fr) 264px; gap: 8px 20px; align-items: start; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: rgba(var(--accent-rgb), 0.18); color: var(--accent-soft); font-weight: 700; }
+  .body p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+  .body .warn { display: flex; gap: 10px; margin-top: 14px; color: var(--warn); font-size: 0.875rem; }
+  .warn :global(svg) { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+  figure { grid-column: 3; margin: 0; padding: 14px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-size: 0.8rem; }
+  .shot { padding: 6px; }
+  .shot { align-self: end; }
+  .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border-radius: 8px; background: #101019; }
+  .art-title { margin-bottom: 8px; font-weight: 600; }
+  .art-row { margin-top: 4px; padding: 6px 10px; border-radius: 8px; color: var(--muted); background: var(--surface-2); overflow-wrap: anywhere; }
+  .art-row.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  figcaption { margin-top: 8px; color: var(--dim); font-size: 0.7rem; text-align: right; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 16px; padding: 20px; }
+  .grid figure { grid-column: 1; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    li { grid-template-columns: 36px minmax(0, 1fr); padding: 20px 16px; gap: 12px; }
+    figure { grid-column: 1 / -1; }
+    .grid li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

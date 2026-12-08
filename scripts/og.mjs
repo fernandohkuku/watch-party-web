@@ -11,8 +11,8 @@ const ogSvg = `
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <radialGradient id="amber" cx="72%" cy="8%" r="80%">
-      <stop offset="0" stop-color="#A78BFA" stop-opacity="0.26"/>
-      <stop offset="0.62" stop-color="#A78BFA" stop-opacity="0"/>
+      <stop offset="0" stop-color="#8B6CFF" stop-opacity="0.26"/>
+      <stop offset="0.62" stop-color="#8B6CFF" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="violet" cx="8%" cy="96%" r="70%">
       <stop offset="0" stop-color="#6D5BD0" stop-opacity="0.2"/>
@@ -29,20 +29,20 @@ const ogSvg = `
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="630" fill="#08070D"/>
+  <rect width="1200" height="630" fill="#0B0B10"/>
   <rect width="1200" height="630" fill="url(#amber)"/>
   <rect width="1200" height="630" fill="url(#violet)"/>
 
   <g transform="translate(88 84)">
     <rect width="60" height="60" rx="15" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.14"/>
-    <circle cx="30" cy="30" r="19" fill="none" stroke="#A78BFA" stroke-opacity="0.35" stroke-width="1.4"/>
-    <path d="M25.5 21v18L41 30z" fill="#A78BFA"/>
+    <circle cx="30" cy="30" r="19" fill="none" stroke="#8B6CFF" stroke-opacity="0.35" stroke-width="1.4"/>
+    <path d="M25.5 21v18L41 30z" fill="#8B6CFF"/>
   </g>
 
-  <text x="88" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-3" fill="#F5F2EC">Watch Party</text>
+  <text x="88" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-3" fill="#F5F2EC">Houselights</text>
   <text x="88" y="384" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" fill="#A8A3B2">Mira juntos, al mismo tiempo.</text>
-  <text x="88" y="520" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="500" fill="#A78BFA">Android TV · Fire TV · Móvil · Mac OS</text>
-  <rect x="88" y="470" width="150" height="2" fill="#A78BFA" fill-opacity="0.65"/>
+  <text x="88" y="520" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="500" fill="#8B6CFF">Android TV · Android · Mac · Navegador</text>
+  <rect x="88" y="470" width="150" height="2" fill="#8B6CFF" fill-opacity="0.65"/>
 
   <g transform="translate(742 148)">
     <rect width="372" height="228" rx="18" fill="#14141C" stroke="#FFFFFF" stroke-opacity="0.12"/>
@@ -55,16 +55,16 @@ const ogSvg = `
     <rect x="118" y="100" width="70" height="52" rx="6" fill="url(#poster-a)"/>
     <rect x="198" y="100" width="70" height="52" rx="6" fill="url(#poster-b)"/>
     <rect x="278" y="100" width="54" height="52" rx="6" fill="url(#poster-c)"/>
-    <circle cx="166" cy="114" r="27" fill="#A78BFA" fill-opacity="0.96"/>
+    <circle cx="166" cy="114" r="27" fill="#8B6CFF" fill-opacity="0.96"/>
     <path d="M159 102v24l20-12z" fill="#1A1206"/>
   </g>
 </svg>`;
 
 const iconSvg = `
 <svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#08070D"/>
-  <circle cx="32" cy="32" r="21" fill="none" stroke="#A78BFA" stroke-opacity="0.28" stroke-width="1.5"/>
-  <path d="M26.5 21.5v21L45 32z" fill="#A78BFA"/>
+  <rect width="64" height="64" fill="#0B0B10"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#8B6CFF" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M26.5 21.5v21L45 32z" fill="#8B6CFF"/>
 </svg>`;
 
 await mkdir('public', { recursive: true });

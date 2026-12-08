@@ -1,81 +1,18 @@
 ---
-import { site } from '../data/site';
-import type { SiteContent } from '../content/site';
 import Logo from './Logo.astro';
-
-interface Props {
-  t: SiteContent;
-}
-
-const { t } = Astro.props;
-const year = new Date().getFullYear();
+import { site } from '../data/site';
 ---
-
-<footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <a class="footer__logo" href="/" aria-label={site.name}><Logo /></a>
-      <p>{t.footer.tagline}</p>
-    </div>
-
-    <div class="footer__meta">
-      <a href={`mailto:${site.email}`}>{t.footer.contact}</a>
-      <p>© {year} {site.name}. {t.footer.rights}</p>
-    </div>
+<footer>
+  <div class="container row">
+    <Logo />
+    <p>{site.tagline}</p>
+    {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
   </div>
+  <p class="container legal">Houselights no aloja, vende ni distribuye películas o series: cada anfitrión usa sus propias fuentes y es responsable de tener derecho a verlas. Es un proyecto independiente, sin relación con Stremio, Google, Amazon ni Apple.</p>
 </footer>
-
 <style>
-  .footer {
-    padding-block: 2.5rem;
-    border-top: 1px solid var(--line);
-    background: var(--bg-elev);
-  }
-
-  .footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
-  }
-
-  .footer__logo {
-    display: inline-flex;
-    text-decoration: none;
-    border-radius: var(--radius-sm);
-  }
-
-  .footer__brand p {
-    margin-top: 0.7rem;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  .footer__meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.4rem;
-    color: var(--dim);
-    font-size: 0.82rem;
-    text-align: right;
-  }
-
-  .footer__meta a {
-    color: var(--muted);
-    text-decoration: none;
-  }
-
-  .footer__meta a:hover {
-    color: var(--text);
-    text-decoration: underline;
-  }
-
-  @media (max-width: 560px) {
-    .footer__meta {
-      align-items: flex-start;
-      text-align: left;
-    }
-  }
+  footer { border-top: 1px solid var(--line); padding-block: 40px; margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; color: var(--text); }
+  .row p, .row a { color: var(--muted); }
+  .legal { margin-top: 20px; color: var(--dim); font-size: 0.8rem; }
 </style>

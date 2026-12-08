@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import Download from './Download.astro';
+import { platforms } from '../data/platforms';
+---
+<div data-tabs>
+  <div class="tablist" role="tablist" aria-label="Elige tu dispositivo" hidden>
+    {platforms.map((p) => (
+      <button type="button" class="tab" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} data-hash={p.id}>
+        <Icon name={p.icon} />{p.name}
+      </button>
+    ))}
+  </div>
+  {platforms.map((p) => (
+    <section class="panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`}>
+      <div class="grid">
+        <div class="card">
+          <span class="badge"><Icon name={p.icon} /></span>
+          <h3>{p.name}</h3>
+          <p class="summary">{p.summary}</p>
+          <ul class="chips">
+            <li class:list={['chip', p.status === 'available' ? 'chip--ok' : 'chip--warn']}>{p.status === 'available' ? 'Disponible' : 'Experimental'}</li>
+            {p.requirements.map((r) => <li class="chip">{r}</li>)}
+            <li class="chip">Versión {p.file.version}</li>
+            <li class="chip">{p.file.format} · {p.file.size}</li>
+          </ul>
+          <div class="actions">
+            <Download file={p.file} label={`Descargar ${p.file.format}`} />
+            <a class="btn btn--ghost" href={`/instalar#${p.id}`}>Ver cómo instalar</a>
+          </div>
+        </div>
+        <div class="card before">
+          <p class="kicker"><Icon name="alert" />Antes de instalar</p>
+          <ul>{p.before.map((b) => <li><strong>{b.title}</strong> {b.text}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  ))}
+</div>
+<script>
+  import '../scripts/tabs';
+</script>
+<style>
+  .panel + .panel { margin-top: 16px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 16px; }
+  .badge { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 20px; border-radius: 18px; background: rgba(var(--accent-rgb), 0.16); color: var(--accent-soft); }
+  .badge :global(svg) { width: 28px; height: 28px; }
+  h3 { font-size: 1.6rem; }
+  .summary { margin-top: 8px; color: var(--muted); }
+  .before li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+  .before strong { color: var(--text); font-weight: 600; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+</style>
